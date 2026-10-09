@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyline Realty Group | Luxury Residential &amp; Commercial Real Estate — Property Portal Template</title>
+  <meta name="description" content="A luxury real estate website template with property search, featured listings, agent profiles, and viewing inquiries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090E;
+      --card: #0F141F;
+      --card-hover: #161D2C;
+      --cyan: #06B6D4;
+      --cyan-light: #67E8F9;
+      --blue: #2563EB;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: rgba(6, 182, 212, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius: 12px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+
+    /* Demo Header */
+    .demo-bar {
+      background: linear-gradient(90deg, #0A1628, #050A14);
+      border-bottom: 1px solid rgba(0, 200, 255, 0.35);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      font-size: 0.85rem;
+    }
+    .demo-bar a { color: #00C8FF; text-decoration: none; font-weight: 600; }
+    .demo-bar .demo-cta {
+      background: linear-gradient(135deg, #00C8FF, #0066FF);
+      color: #fff;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .demo-bar .demo-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0, 200, 255, 0.4); }
+
+    /* Nav */
+    .re-nav-wrap {
+      background: rgba(7, 9, 14, 0.9);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 42px;
+      z-index: 900;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .re-nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .re-logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.02em;
+    }
+    .re-logo span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan-light); }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .btn-cyan:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+    }
+
+    /* Hero */
+    .re-hero {
+      position: relative;
+      padding: 100px 24px 80px;
+      background: linear-gradient(180deg, rgba(7, 9, 14, 0.7) 0%, rgba(7, 9, 14, 0.96) 100%),
+                  url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      text-align: center;
+    }
+    .re-hero h1 {
+      font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      color: #fff;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .re-hero p {
+      color: #CBD5E1;
+      font-size: 1.15rem;
+      max-width: 660px;
+      margin: 0 auto 40px;
+    }
+
+    /* Search Bar */
+    .search-box {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: rgba(15, 20, 31, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+      backdrop-filter: blur(20px);
+    }
+    .search-type-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      justify-content: flex-start;
+    }
+    .type-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 22px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .type-btn.active, .type-btn:hover {
+      background: var(--cyan);
+      color: #000;
+      border-color: var(--cyan);
+    }
+    .search-fields-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+
+    /* Trust Bar */
+    .trust-wrap {
+      max-width: 1240px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+    }
+    .trust-grid {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 26px 36px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .trust-stat {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .trust-label {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 6px;
+    }
+
+    /* Property Section */
+    .sec-wrap {
+      max-width: 1240px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+    .sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 36px;
+    }
+    .sec-tag {
+      color: var(--cyan);
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .sec-header h2 {
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      color: #fff;
+    }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+      gap: 30px;
+    }
+    .prop-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+    }
+    .prop-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+    .prop-img-wrap {
+      height: 230px;
+      overflow: hidden;
+      position: relative;
+    }
+    .prop-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .prop-card:hover .prop-img { transform: scale(1.08); }
+    .prop-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(6, 182, 212, 0.9);
+      color: #000;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .prop-price {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(7, 9, 14, 0.88);
+      color: var(--cyan-light);
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .prop-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .prop-title {
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .prop-address {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+    .prop-specs {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .prop-specs strong { color: #fff; }
+    .prop-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .btn-wa-agent {
+      flex: 1;
+      background: #25D366;
+      color: #000;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 6px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-wa-agent:hover { opacity: 0.9; }
+    .btn-tour {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--cyan-light);
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 6px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-tour:hover { background: rgba(6, 182, 212, 0.15); }
+
+    /* Broker Team */
+    .brokers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 36px;
+    }
+    .broker-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .broker-photo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+      flex-shrink: 0;
+    }
+    .broker-info h4 {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .broker-info span {
+      color: var(--cyan);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .broker-info p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #04060A;
+      padding: 60px 24px 30px;
+    }
+    .footer-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+    .footer-col p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    .footer-bot {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 1024px) {
+      .search-fields-grid { grid-template-columns: 1fr 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .brokers-grid { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .search-fields-grid { grid-template-columns: 1fr; }
+      .properties-grid { grid-template-columns: 1fr; }
+    }
+    :root {
+      --bg: #f6f6f2;
+      --card: #ffffff;
+      --card-hover: #f8f7f2;
+      --cyan: #91784f;
+      --cyan-light: #f1e8d5;
+      --blue: #24473c;
+      --text: #26362f;
+      --text-muted: #66736c;
+      --border: rgba(83, 101, 82, 0.2);
+      --border-subtle: rgba(38, 54, 47, 0.11);
+      color-scheme: light;
+    }
+    body { background: var(--bg); color: var(--text); }
+    .demo-bar {
+      background: #23352f;
+      border-bottom-color: rgba(196, 171, 122, 0.4);
+    }
+    .demo-bar a { color: #ddc89d; }
+    .demo-bar .demo-cta { background: #91784f; border-radius: 6px; }
+    .demo-bar .demo-cta:hover { box-shadow: 0 5px 16px rgba(145, 120, 79, 0.3); }
+    .re-nav-wrap {
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom-color: var(--border-subtle);
+      box-shadow: 0 6px 24px rgba(38, 54, 47, 0.05);
+    }
+    .re-logo { color: var(--text); white-space: nowrap; }
+    .re-logo span { color: var(--blue); }
+    .nav-links { gap: 18px; }
+    .nav-links a { color: #53645b; font-size: 0.86rem; white-space: nowrap; }
+    .nav-links a:hover { color: var(--blue); }
+    .btn-cyan { background: var(--blue); border-radius: 6px; white-space: nowrap; }
+    .btn-cyan:hover { background: #18382e; box-shadow: 0 6px 18px rgba(36, 71, 60, 0.2); }
+    .re-hero {
+      background:
+        linear-gradient(180deg, rgba(18, 32, 28, 0.53) 0%, rgba(18, 32, 28, 0.84) 100%),
+        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .search-box {
+      background: rgba(255, 255, 255, 0.97);
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 24px 58px rgba(18, 32, 28, 0.24);
+    }
+    .type-btn {
+      background: #f5f4ef;
+      border-color: #e1e0d9;
+      color: #53645b;
+    }
+    .type-btn.active, .type-btn:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .search-input {
+      background: #fff;
+      border-color: #d9ded9;
+      color: var(--text);
+    }
+    .search-input::placeholder { color: #7a8780; }
+    .search-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(36, 71, 60, 0.1);
+    }
+    .trust-grid {
+      background: #fff;
+      border-color: #e1e3dc;
+      box-shadow: 0 12px 32px rgba(38, 54, 47, 0.055);
+    }
+    .trust-stat, .sec-tag, .broker-info span { color: var(--blue); }
+    .trust-label { color: var(--text-muted); }
+    .sec-header h2 { color: var(--text); }
+    .prop-card, .broker-card {
+      background: #fff;
+      border-color: #e1e3dc;
+      box-shadow: 0 8px 24px rgba(38, 54, 47, 0.045);
+    }
+    .prop-card:hover {
+      border-color: #c6b38e;
+      box-shadow: 0 18px 40px rgba(38, 54, 47, 0.13);
+    }
+    .prop-tag { background: rgba(255, 255, 255, 0.96); color: #35493e; }
+    .prop-price { background: rgba(28, 43, 37, 0.94); color: #f3e7d1; }
+    .prop-title, .prop-specs strong, .broker-info h4 { color: var(--text); }
+    .prop-address, .prop-specs, .broker-info p { color: var(--text-muted); }
+    .prop-specs { border-color: #e3e7e1; }
+    .btn-tour {
+      background: #fff;
+      color: var(--blue);
+      border-color: #bac9c0;
+    }
+    .btn-tour:hover { background: #eff4f0; }
+    .broker-photo { border-color: var(--cyan); }
+    footer { background: #e9ece5; border-top-color: #daddd5; }
+    .footer-col h4 { color: var(--text); }
+    .footer-col p, .footer-bot { color: var(--text-muted); }
+    .footer-bot { border-top-color: rgba(38, 54, 47, 0.12); }
+    @media (max-width: 1100px) {
+      .nav-links { display: none; }
+      .re-nav { gap: 16px; }
+      .demo-bar { position: relative; flex-wrap: wrap; gap: 8px; }
+      .demo-bar > div:first-child { flex: 1 1 100%; }
+      .demo-bar > div:last-child { flex-wrap: wrap; }
+      .re-nav-wrap { top: 0; }
+    }
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .re-nav { padding: 16px 20px; gap: 14px; }
+      .re-logo { font-size: 1.2rem; }
+    }
+    @media (max-width: 768px) {
+      .demo-bar { position: relative; padding: 10px 16px; gap: 8px; flex-wrap: wrap; }
+      .demo-bar > div:first-child { flex: 1 1 100%; }
+      .demo-bar > div:last-child { gap: 10px !important; flex-wrap: wrap; }
+      .re-nav { padding: 14px 16px; }
+      .re-logo { font-size: 1rem; }
+      .re-nav > .btn-cyan { padding: 10px 12px; font-size: 0.78rem; }
+      .re-hero { padding: 64px 16px 56px; }
+      .search-box { padding: 18px; }
+      .search-fields-grid { grid-template-columns: 1fr; }
+      .trust-wrap { margin: 28px auto 60px; padding: 0 16px; }
+      .trust-grid { padding: 22px 14px; gap: 20px 12px; }
+      .sec-wrap { margin: 64px auto; padding: 0 16px; }
+      .sec-header { align-items: flex-start; gap: 16px; flex-direction: column; }
+      .properties-grid { grid-template-columns: 1fr; }
+      footer { padding: 44px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Demo Header -->
+  <div class="demo-bar">
+    <div>
+      <span style="color:#DDC89D; font-weight:700;">AliDevCamp Studio Demo:</span>
+      <span style="color:#fff; margin-left:6px;">Luxury Real Estate &amp; Property Listing Portal Solution</span>
+    </div>
+    <div style="display:flex; gap:14px; align-items:center;">
+      <a href="../index.html#industries">← Back to AliDevCamp</a>
+      <a href="../index.html#contact" class="demo-cta">Build Your Real Estate System</a>
+    </div>
+  </div>
+
+  <div class="re-nav-wrap">
+    <nav class="re-nav">
+      <a href="#" class="re-logo">
+        SKYLINE <span>REALTY</span> GROUP
+      </a>
+      <ul class="nav-links">
+        <li><a href="#search">Property Search</a></li>
+        <li><a href="#featured">Featured Listings</a></li>
+        <li><a href="#brokers">Our Brokers</a></li>
+      </ul>
+      <a href="#featured" class="btn-cyan">Explore Listings</a>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="re-hero">
+    <h1>Acquire Iconic Architectural Residences in Prime Locations.</h1>
+    <p>Curating exceptional waterfront estates, designer penthouses, and premier commercial investments backed by confidential buyer advisory.</p>
+
+    <!-- Interactive Search Bar -->
+    <div id="search" class="search-box">
+      <div class="search-type-tabs">
+        <button class="type-btn active" onclick="switchTab(this)">Buy Property</button>
+        <button class="type-btn" onclick="switchTab(this)">Luxury Rent</button>
+        <button class="type-btn" onclick="switchTab(this)">Commercial</button>
+      </div>
+
+      <div class="search-fields-grid">
+        <input type="text" placeholder="Community, Zip or Property Name" class="search-input" />
+        <select class="search-input">
+          <option>All Residences</option>
+          <option>Modern Villa</option>
+          <option>Skyline Penthouse</option>
+          <option>Waterfront Estate</option>
+          <option>Commercial Tower</option>
+        </select>
+        <select class="search-input">
+          <option>Price: Any Range</option>
+          <option>$500k – $1.5M</option>
+          <option>$1.5M – $3.5M</option>
+          <option>$3.5M – $10M+</option>
+        </select>
+        <select class="search-input">
+          <option>Bedrooms: Any</option>
+          <option>3+ Bedrooms</option>
+          <option>4+ Bedrooms</option>
+          <option>5+ Bedrooms</option>
+        </select>
+        <button class="btn-cyan" onclick="alert('This search is a preview. Connect it to your property data to enable live results.');" style="padding:12px 24px;">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="trust-wrap">
+    <div class="trust-grid">
+      <div>
+        <div class="trust-stat">Buy</div>
+        <div class="trust-label">Homes and residences</div>
+      </div>
+      <div>
+        <div class="trust-stat">Rent</div>
+        <div class="trust-label">Rental property search</div>
+      </div>
+      <div>
+        <div class="trust-stat">Invest</div>
+        <div class="trust-label">Commercial real estate</div>
+      </div>
+      <div>
+        <div class="trust-stat">Guidance</div>
+        <div class="trust-label">From inquiry to viewing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Listings -->
+  <section id="featured" class="sec-wrap">
+    <div class="sec-header">
+      <div>
+        <span class="sec-tag">Exclusive Portfolio</span>
+        <h2>Featured Prime Estates</h2>
+      </div>
+      <a href="#search" style="color:var(--cyan); text-decoration:none; font-weight:700; font-size:0.92rem;">Search Properties →</a>
+    </div>
+
+    <div class="properties-grid">
+      <!-- Property 1 -->
+      <article class="prop-card">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" alt="The Grand Horizon Estate" class="prop-img" />
+          <span class="prop-tag">Featured Villa</span>
+          <span class="prop-price">$3,850,000</span>
+        </div>
+        <div class="prop-body">
+          <h3 class="prop-title">The Grand Horizon Glass Villa</h3>
+          <p class="prop-address">📍 1400 Palm Grove Boulevard, Coastal Heights</p>
+          <div class="prop-specs">
+            <span>🛏️ <strong>5</strong> Beds</span>
+            <span>🛁 <strong>6</strong> Baths</span>
+            <span>📐 <strong>6,450</strong> Sq Ft</span>
+          </div>
+          <div class="prop-actions">
+            <a href="https://wa.me/923014774748?text=Hello%20Skyline%20Realty,%20I%20am%20interested%20in%20The%20Grand%20Horizon%20Glass%20Villa%20($3.85M)." target="_blank" class="btn-wa-agent">
+              💬 WhatsApp Broker
+            </a>
+            <button class="btn-tour" onclick="alert('This is a preview. Connect a viewing scheduler to accept tour requests.');">Request a Viewing</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Property 2 -->
+      <article class="prop-card">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=700&q=80" alt="Skyline Duplex Penthouse" class="prop-img" />
+          <span class="prop-tag">New Development</span>
+          <span class="prop-price">$1,950,000</span>
+        </div>
+        <div class="prop-body">
+          <h3 class="prop-title">Downtown Duplex Sky Penthouse</h3>
+          <p class="prop-address">📍 88 Financial Tower, 45th Floor</p>
+          <div class="prop-specs">
+            <span>🛏️ <strong>3</strong> Beds</span>
+            <span>🛁 <strong>3.5</strong> Baths</span>
+            <span>📐 <strong>3,100</strong> Sq Ft</span>
+          </div>
+          <div class="prop-actions">
+            <a href="https://wa.me/923014774748?text=Hello%20Skyline%20Realty,%20I%20am%20interested%20in%20Downtown%20Duplex%20Sky%20Penthouse%20($1.95M)." target="_blank" class="btn-wa-agent">
+              💬 WhatsApp Broker
+            </a>
+            <button class="btn-tour" onclick="alert('This is a preview. Connect a viewing scheduler to accept tour requests.');">Request a Viewing</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Property 3 -->
+      <article class="prop-card">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Pinecrest Modern Residence" class="prop-img" />
+          <span class="prop-tag">Price Reduced</span>
+          <span class="prop-price">$2,490,000</span>
+        </div>
+        <div class="prop-body">
+          <h3 class="prop-title">Pinecrest Modernist Residence</h3>
+          <p class="prop-address">📍 72 Meadowbrook Hills, West Valley</p>
+          <div class="prop-specs">
+            <span>🛏️ <strong>4</strong> Beds</span>
+            <span>🛁 <strong>4.5</strong> Baths</span>
+            <span>📐 <strong>4,800</strong> Sq Ft</span>
+          </div>
+          <div class="prop-actions">
+            <a href="https://wa.me/923014774748?text=Hello%20Skyline%20Realty,%20I%20am%20interested%20in%20Pinecrest%20Modernist%20Residence%20($2.49M)." target="_blank" class="btn-wa-agent">
+              💬 WhatsApp Broker
+            </a>
+            <button class="btn-tour" onclick="alert('This is a preview. Connect a viewing scheduler to accept tour requests.');">Request a Viewing</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Property 4 -->
+      <article class="prop-card">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80" alt="Waterfront Glass Haven" class="prop-img" />
+          <span class="prop-tag">Waterfront</span>
+          <span class="prop-price">$5,200,000</span>
+        </div>
+        <div class="prop-body">
+          <h3 class="prop-title">Coastal Bay Haven &amp; Private Dock</h3>
+          <p class="prop-address">📍 12 Marina Promenade, Bay Cove</p>
+          <div class="prop-specs">
+            <span>🛏️ <strong>6</strong> Beds</span>
+            <span>🛁 <strong>7</strong> Baths</span>
+            <span>📐 <strong>7,800</strong> Sq Ft</span>
+          </div>
+          <div class="prop-actions">
+            <a href="https://wa.me/923014774748?text=Hello%20Skyline%20Realty,%20I%20am%20interested%20in%20Coastal%20Bay%20Haven%20($5.2M)." target="_blank" class="btn-wa-agent">
+              💬 WhatsApp Broker
+            </a>
+            <button class="btn-tour" onclick="alert('This is a preview. Connect a viewing scheduler to accept tour requests.');">Request a Viewing</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Property 5 -->
+      <article class="prop-card">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80" alt="The Bel-Air Executive Mansion" class="prop-img" />
+          <span class="prop-tag">Architectural</span>
+          <span class="prop-price">$4,150,000</span>
+        </div>
+        <div class="prop-body">
+          <h3 class="prop-title">Bel-Air Hillside Sanctuary</h3>
+          <p class="prop-address">📍 9400 Summit Crest View</p>
+          <div class="prop-specs">
+            <span>🛏️ <strong>5</strong> Beds</span>
+            <span>🛁 <strong>5.5</strong> Baths</span>
+            <span>📐 <strong>5,600</strong> Sq Ft</span>
+          </div>
+          <div class="prop-actions">
+            <a href="https://wa.me/923014774748?text=Hello%20Skyline%20Realty,%20I%20am%20interested%20in%20Bel-Air%20Hillside%20Sanctuary%20($4.15M)." target="_blank" class="btn-wa-agent">
+              💬 WhatsApp Broker
+            </a>
+            <button class="btn-tour" onclick="alert('This is a preview. Connect a viewing scheduler to accept tour requests.');">Request a Viewing</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Property 6 -->
+      <article class="prop-card">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=700&q=80" alt="Urban Designer Loft" class="prop-img" />
+          <span class="prop-tag">Urban Chic</span>
+          <span class="prop-price">$875,000</span>
+        </div>
+        <div class="prop-body">
+          <h3 class="prop-title">Arts District Designer Loft</h3>
+          <p class="prop-address">📍 210 Factory Row, Loft 4B</p>
+          <div class="prop-specs">
+            <span>🛏️ <strong>2</strong> Beds</span>
+            <span>🛁 <strong>2</strong> Baths</span>
+            <span>📐 <strong>1,850</strong> Sq Ft</span>
+          </div>
+          <div class="prop-actions">
+            <a href="https://wa.me/923014774748?text=Hello%20Skyline%20Realty,%20I%20am%20interested%20in%20Arts%20District%20Designer%20Loft%20($875k)." target="_blank" class="btn-wa-agent">
+              💬 WhatsApp Broker
+            </a>
+            <button class="btn-tour" onclick="alert('This is a preview. Connect a viewing scheduler to accept tour requests.');">Request a Viewing</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Senior Brokers -->
+  <section id="brokers" class="sec-wrap">
+    <div style="text-align:center; margin-bottom:30px;">
+      <span class="sec-tag">Advisory Board</span>
+      <h2 style="font-size:clamp(2rem, 3.8vw, 2.8rem); color:#fff;">Meet Our Senior Asset Brokers</h2>
+    </div>
+
+    <div class="brokers-grid">
+      <div class="broker-card">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Serena Williams-Chen" class="broker-photo" />
+        <div class="broker-info">
+          <h4>Serena Williams-Chen</h4>
+          <span>Managing Broker &bull; Luxury Residential</span>
+          <p>Over $450M in career sales across premier estates. Known for discreet representation of prominent founders and international clients.</p>
+        </div>
+      </div>
+
+      <div class="broker-card">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Julian Sterling" class="broker-photo" />
+        <div class="broker-info">
+          <h4>Julian Sterling, CCIM</h4>
+          <span>Vice President &bull; Commercial Investments</span>
+          <p>Specializes in multi-family portfolio acquisitions, class-A commercial towers, and 1031 tax-deferred exchanges.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3 style="font-size:1.4rem; color:#fff; margin-bottom:12px;">Skyline Realty Group</h3>
+        <p>A licensed luxury brokerage representing architecturally significant properties and institutional real estate developments across national and global markets.</p>
+        <p style="margin-top:14px; color:#25D366;">WhatsApp Brokerage Line: <strong>03014774748</strong></p>
+      </div>
+      <div class="footer-col">
+        <h4>Brokerage Headquarters</h4>
+        <p>Skyline Tower, Suite 400<br>
+        700 Avenue of the Americas<br>
+        Direct: advisory@skylinerealty.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Equal Housing Opportunity</h4>
+        <p>All information provided is deemed reliable but is not guaranteed and should be independently verified. Properties subject to prior sale, change, or withdrawal.</p>
+      </div>
+    </div>
+
+    <div class="footer-bot">
+      <p>© 2025 Skyline Realty Group LLC. All rights reserved.</p>
+      <p style="margin-top:6px; color:#00C8FF;">Real Estate Portal &amp; Property CRM Web Application engineered by <a href="../index.html" style="color:#00C8FF; text-decoration:none; font-weight:700;">AliDevCamp</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(btn) {
+      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

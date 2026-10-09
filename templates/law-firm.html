@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Legal Counsel | Corporate Advocates &amp; Trial Attorneys — Law Firm Template</title>
+  <meta name="description" content="A professional law firm website template with practice areas, attorney profiles, and an inquiry form preview." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090C11;
+      --card: #111722;
+      --card-hover: #161F2E;
+      --gold: #C5A059;
+      --gold-light: #E8D3A7;
+      --gold-dark: #8E7134;
+      --navy: #182333;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: rgba(197, 160, 89, 0.25);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius: 10px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .serif { font-family: 'Cinzel', serif; }
+
+    /* Top Demo Bar */
+    .demo-bar {
+      background: linear-gradient(90deg, #201a10, #0d0c09);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      font-size: 0.85rem;
+    }
+    .demo-bar a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
+    .demo-bar .demo-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #15120b;
+      padding: 6px 18px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .demo-bar .demo-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(197, 160, 89, 0.3); }
+
+    /* Top bar */
+    .law-top {
+      background: rgba(197, 160, 89, 0.06);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 24px;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+    }
+    .law-top a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
+
+    /* Navbar */
+    .law-nav-wrap {
+      background: rgba(9, 12, 17, 0.92);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 42px;
+      z-index: 900;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .law-nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .law-logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .law-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #000;
+      font-weight: 700;
+      padding: 11px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(197, 160, 89, 0.35);
+    }
+
+    /* Hero */
+    .law-hero {
+      position: relative;
+      padding: 90px 24px;
+      background: linear-gradient(to right, rgba(9, 12, 17, 0.96) 40%, rgba(9, 12, 17, 0.75) 100%),
+                  url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .law-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .law-tag::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .law-hero h1 {
+      font-size: clamp(2.6rem, 4.6vw, 4.1rem);
+      line-height: 1.18;
+      margin-bottom: 22px;
+      color: #fff;
+    }
+    .law-hero p {
+      color: #CBD5E1;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      margin-bottom: 34px;
+      max-width: 580px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* Case Evaluation Form */
+    .case-card {
+      background: rgba(17, 23, 34, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+      backdrop-filter: blur(20px);
+    }
+    .case-card h3 {
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .case-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+      font-weight: 500;
+    }
+    .law-input {
+      width: 100%;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+    .law-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Trust Stats */
+    .trust-strip {
+      max-width: 1240px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+    }
+    .trust-grid {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 28px 36px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .trust-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+    }
+    .trust-lbl {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Practice Areas */
+    .sec-wrap {
+      max-width: 1240px;
+      margin: 90px auto;
+      padding: 0 24px;
+    }
+    .sec-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .sec-tag {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .sec-header h2 {
+      font-size: clamp(2.2rem, 3.8vw, 3rem);
+      color: #fff;
+    }
+    .sec-header p {
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 10px auto 0;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 28px;
+    }
+    .practice-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+    }
+    .practice-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.5);
+    }
+    .practice-img-wrap {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .practice-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .practice-card:hover .practice-img {
+      transform: scale(1.08);
+    }
+    .practice-body {
+      padding: 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .practice-body h3 {
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .practice-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .practice-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .practice-link {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Partner Advocates */
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 40px;
+    }
+    .partner-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .partner-photo {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      object-position: top;
+    }
+    .partner-content {
+      padding: 24px;
+    }
+    .partner-content h4 {
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .partner-content span {
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .partner-content p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #05070A;
+      padding: 60px 24px 30px;
+    }
+    .footer-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+    .footer-col p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    .footer-bot {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-container { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .partner-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .demo-bar { position: relative; flex-wrap: wrap; gap: 8px; }
+      .demo-bar > div:first-child { flex: 1 1 100%; }
+      .demo-bar > div:last-child { flex-wrap: wrap; }
+      .law-nav-wrap { top: 0; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .partner-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Demo Header -->
+  <div class="demo-bar">
+    <div>
+      <span style="color:#C5A059; font-weight:700;">AliDevCamp Studio Demo:</span>
+      <span style="color:#fff; margin-left:6px;">High Court &amp; Corporate Legal Practice Digital Solution</span>
+    </div>
+    <div style="display:flex; gap:14px; align-items:center;">
+      <a href="../index.html#industries">← Back to AliDevCamp</a>
+      <a href="../index.html#contact" class="demo-cta">Build Your Law Firm Website</a>
+    </div>
+  </div>
+
+  <div class="law-top">
+    <div>Business &amp; Dispute Resolution &bull; Legal Counsel</div>
+    <div>Senior Partner Dispatch: <a href="tel:03014774748">03014774748</a></div>
+  </div>
+
+  <div class="law-nav-wrap">
+    <nav class="law-nav">
+      <a href="#" class="law-logo">APEX <span>LEGAL</span> COUNSEL</a>
+      <ul class="nav-links">
+        <li><a href="#about">The Firm</a></li>
+        <li><a href="#practice">Practice Areas</a></li>
+        <li><a href="#partners">Senior Partners</a></li>
+        <li><a href="#evaluation">Case Review</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#evaluation" class="btn-gold">Request Evaluation</a>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="about" class="law-hero">
+    <div class="hero-container">
+      <div>
+        <span class="law-tag">Unwavering Legal Advocacy</span>
+        <h1>Strategic Counsel. Thoughtful Advocacy. Clear Direction.</h1>
+        <p>Legal guidance for businesses and individuals navigating commercial matters, litigation, transactions, and regulatory questions.</p>
+        <div class="hero-actions">
+          <a href="#evaluation" class="btn-gold">Discuss Your Matter</a>
+          <a href="https://wa.me/923014774748?text=Hello%20Apex%20Legal,%20I%20would%20like%20to%20request%20a%20confidential%20legal%20consultation." target="_blank" class="btn-gold" style="background:#25D366; color:#000;">
+            💬 WhatsApp Legal Advisory
+          </a>
+        </div>
+      </div>
+
+      <!-- Confidential Case Review Box -->
+      <div class="case-card" id="evaluation">
+        <h3>Confidential Case Evaluation</h3>
+        <p>This inquiry form is a preview and does not provide a secure channel or create an attorney-client relationship. Connect a secure intake service before collecting client details.</p>
+
+        <form onsubmit="event.preventDefault(); alert('This is a preview form and does not send legal inquiries. Connect a secure intake service before collecting client details.');">
+          <div class="form-group">
+            <label class="form-label">Full Name &amp; Title</label>
+            <input type="text" placeholder="e.g. Richard Thorne, CFO" class="law-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confidential Email Address</label>
+            <input type="email" placeholder="r.thorne@corporation.com" class="law-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Direct Phone / WhatsApp</label>
+            <input type="tel" placeholder="+1 (555) 018-9234" class="law-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Primary Legal Area</label>
+            <select class="law-input" required>
+              <option value="" disabled selected>Select Practice Area</option>
+              <option>Corporate M&amp;A &amp; Commercial Contracts</option>
+              <option>Appellate &amp; High Court Civil Litigation</option>
+              <option>Real Estate &amp; Title Dispute</option>
+              <option>Intellectual Property &amp; Cyber Law</option>
+              <option>White-Collar Criminal Defense</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Brief Background of Matter</label>
+            <textarea placeholder="Outline key parties, deadlines, and claims..." class="law-input" style="height:80px;" required></textarea>
+          </div>
+          <button type="submit" class="btn-gold" style="width:100%; justify-content:center; padding:13px;">Preview Inquiry Form</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Stats -->
+  <div class="trust-strip">
+    <div class="trust-grid">
+      <div>
+        <div class="trust-num">Corporate</div>
+        <div class="trust-lbl">Business and transaction counsel</div>
+      </div>
+      <div>
+        <div class="trust-num">Disputes</div>
+        <div class="trust-lbl">Litigation and arbitration</div>
+      </div>
+      <div>
+        <div class="trust-num">Counsel</div>
+        <div class="trust-lbl">Advice shaped around your matter</div>
+      </div>
+      <div>
+        <div class="trust-num">Clarity</div>
+        <div class="trust-lbl">Defined scope and next steps</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Practice Areas -->
+  <section id="practice" class="sec-wrap">
+    <div class="sec-header">
+      <span class="sec-tag">Areas of Practice</span>
+      <h2>Specialized Legal Disciplines</h2>
+      <p>Decisive strategic counsel applied to complex regulatory and high-stakes courtroom challenges.</p>
+    </div>
+
+    <div class="practice-grid">
+      <!-- Practice 1 -->
+      <div class="practice-card">
+        <div class="practice-img-wrap">
+          <img src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80" alt="Corporate & M&A" class="practice-img" />
+        </div>
+        <div class="practice-body">
+          <h3>Corporate Governance &amp; M&amp;A</h3>
+          <p>Structuring cross-border joint ventures, seed &amp; private equity financings, antitrust compliance, and hostile takeover defense.</p>
+          <div class="practice-footer">
+            <a href="#evaluation" class="practice-link">Inquire Area →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice 2 -->
+      <div class="practice-card">
+        <div class="practice-img-wrap">
+          <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Commercial Litigation" class="practice-img" />
+        </div>
+        <div class="practice-body">
+          <h3>Commercial Trial Litigation</h3>
+          <p>Tenacious trial representation in High Courts, International Chamber of Commerce (ICC) arbitration, and shareholder disputes.</p>
+          <div class="practice-footer">
+            <a href="#evaluation" class="practice-link">Inquire Area →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice 3 -->
+      <div class="practice-card">
+        <div class="practice-img-wrap">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Real Estate Law" class="practice-img" />
+        </div>
+        <div class="practice-body">
+          <h3>Real Estate &amp; Title Conveyance</h3>
+          <p>Commercial land acquisition due diligence, sovereign leasehold disputes, zoning compliance, and high-value property partitions.</p>
+          <div class="practice-footer">
+            <a href="#evaluation" class="practice-link">Inquire Area →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice 4 -->
+      <div class="practice-card">
+        <div class="practice-img-wrap">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Cyber & IP" class="practice-img" />
+        </div>
+        <div class="practice-body">
+          <h3>Intellectual Property &amp; Cyber Law</h3>
+          <p>Trademark defense, global software copyright licensing, patent infringement enforcement, and GDPR/enterprise data compliance.</p>
+          <div class="practice-footer">
+            <a href="#evaluation" class="practice-link">Inquire Area →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Senior Partners -->
+  <section id="partners" class="sec-wrap">
+    <div class="sec-header">
+      <span class="sec-tag">Leadership</span>
+      <h2>Our Senior Partners</h2>
+      <p>Advocates recognized by Legal 500 and Chambers Global for precedent-setting trial achievements.</p>
+    </div>
+
+    <div class="partner-grid">
+      <div class="partner-card">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Arthur Sterling" class="partner-photo" />
+        <div class="partner-content">
+          <h4>Arthur Sterling, Senior Advocate</h4>
+          <span>Managing Partner &bull; Corporate &amp; Finance</span>
+          <p>Former Solicitor General advisor with 26 years leading complex sovereign debt restructuring and institutional cross-border mergers.</p>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Victoria H. Vance" class="partner-photo" />
+        <div class="partner-content">
+          <h4>Victoria H. Vance, Barrister-at-Law</h4>
+          <span>Head of Appellate Litigation</span>
+          <p>Called to the Bar at Lincoln's Inn; renowned for arguing landmark constitutional precedents before Supreme Court appellate benches.</p>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80" alt="Zain Al-Mansoor" class="partner-photo" />
+        <div class="partner-content">
+          <h4>Zain Al-Mansoor, LL.M (Harvard)</h4>
+          <span>Partner &bull; IP &amp; International Arbitration</span>
+          <p>Arbitrator in cross-border tech licensing disputes across Singapore, London, and Dubai arbitration tribunals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3 style="font-size:1.4rem; color:var(--gold-light); margin-bottom:12px;" class="serif">Apex Legal Counsel</h3>
+        <p>A premier law partnership dedicated to trial litigation, commercial governance, and discreet legal advisory for forward-thinking enterprises.</p>
+        <p style="margin-top:14px; color:#25D366;">WhatsApp Senior Counsel: <strong>03014774748</strong></p>
+      </div>
+      <div class="footer-col">
+        <h4>Chambers Location</h4>
+        <p>Tower 1, Financial Exchange District<br>
+        Floor 34, Sovereign Suite<br>
+        Direct: inquiries@apexlegal.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Privilege &amp; Ethics</h4>
+        <p>Attorney Advertising &bull; Prior results do not guarantee a similar outcome. Submissions do not automatically create an attorney-client relationship.</p>
+      </div>
+    </div>
+
+    <div class="footer-bot">
+      <p>© 2025 Apex Legal Counsel Associates. All rights reserved.</p>
+      <p style="margin-top:6px; color:#00C8FF;">Law Firm Website &amp; Legal Knowledge System engineered by <a href="../index.html" style="color:#00C8FF; text-decoration:none; font-weight:700;">AliDevCamp</a></p>
+    </div>
+  </footer>
+</body>
+</html>
