@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alidevcamp.com/sitemap.xml
+Sitemap: https://alidevcamp.tech/sitemap.xml

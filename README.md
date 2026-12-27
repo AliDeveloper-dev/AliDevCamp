@@ -1,6 +1,6 @@
 # AliDevCamp Website
 
-AliDevCamp is a responsive, static marketing website for an AI and software development studio. It presents the studio's services, industries, project example, pricing, contact options, and five standalone industry website demos.
+AliDevCamp is a responsive, static marketing website for an AI and software development studio. It presents the studio's services, industries, demo systems, project example, pricing, contact options, and five standalone industry website demos.
 
 > **Important:** The prices and service descriptions on the website are marketing content. Confirm current scope and pricing with AliDevCamp before relying on them as a quote.
 
@@ -18,7 +18,7 @@ AliDevCamp is a responsive, static marketing website for an AI and software deve
 
 ## What the website does
 
-The homepage introduces AliDevCamp's web development, AI chatbot, RAG, automation, and custom software services. Visitors can browse service and pricing cards, open industry demos, use the built-in studio information assistant, and contact the studio using the inquiry form, email, phone, or WhatsApp.
+The homepage introduces AliDevCamp's web development, AI chatbot, RAG, automation, and custom software services. Visitors can browse service and pricing cards, open industry demos, use the AI assistant, and contact the studio using the inquiry form, email, phone, or WhatsApp.
 
 The industry pages are **standalone, front-end demo templates**. They show how a website for a restaurant, dental clinic, law firm, real estate business, or salon might look. They are not connected to clinic scheduling, restaurant reservations, property listings, or a salon booking system.
 
@@ -31,13 +31,14 @@ The homepage is a single scrolling page with these main sections:
 1. Home / hero
 2. Services
 3. Industry solutions and template links
-4. RAG explainer
-5. Work process
-6. Why AliDevCamp
-7. Project showcase
-8. Pricing
-9. Contact form and contact information
-10. Footer with contact, social, privacy, and terms links
+4. Demo systems with videos
+5. RAG explainer
+6. Work process
+7. Why AliDevCamp
+8. Project showcase
+9. Pricing
+10. Contact form and contact information
+11. Footer with contact, social, privacy, and terms links
 
 The footer also links to the five demos in `templates/`.
 
@@ -60,19 +61,28 @@ Each demo is a self-contained HTML file with its own inline CSS. Some demos have
 - [`robots.txt`](./robots.txt) — crawler rules and sitemap location.
 - [`sitemap.xml`](./sitemap.xml) — homepage and homepage-section URLs.
 
+## Adding a demo video
+
+1. Put the mp4 in [`demos/`](./demos/) (MP4, 720p, under 15 MB, 30-60 seconds, vertical or 16:9).
+2. Copy one entry in [`data/demos.js`](./data/demos.js) and change its text and `videoUrl`. A YouTube or Vimeo link also works.
+3. Publish. The card and its filter tab are created from that file.
+
+Until a file exists, its card shows "Demo video coming soon". The AI assistant also reads the demo titles and features from this file.
+
 ## Technology stack
 
 | Area | Technology |
 | --- | --- |
 | Page structure | HTML5 |
-| Styling and responsive layouts | CSS3; the main site uses `css/style.css` and `css/animations.css` |
+| Styling and responsive layouts | CSS3; the main site uses `style.css`, `animations.css`, `demos.css` and `chatbot.css` in `css/` |
 | Browser interactions | Plain JavaScript (vanilla JS); no frontend framework |
 | Main contact-form provider | Formspree, called from the browser |
+| AI assistant backend | Netlify Function `netlify/functions/chat.mts`, calling the Groq API |
 | Alternative backend examples | PHP (`api/contact.php`) and a Node-style handler (`api/contact.js`); neither is currently wired to the website form |
 | Fonts and images | Google Fonts and remote Unsplash images |
 | Package/build tooling | None currently: there is no `package.json`, bundler, framework, or build step |
 
-This is primarily a static website. Hosting the pages does not require a database or application server. The main form does rely on the external Formspree service. Remote fonts and demo photography also require an internet connection.
+This is primarily a static website. Hosting the pages does not require a database or application server; the AI assistant needs Netlify Functions. The main form does rely on the external Formspree service. Remote fonts and demo photography also require an internet connection.
 
 ## How the website works
 
@@ -81,17 +91,25 @@ This is primarily a static website. Hosting the pages does not require a databas
 The homepage loads these scripts at the bottom of `index.html`:
 
 - [`js/navbar.js`](./js/navbar.js) — sticky navigation state, active-section highlighting, mobile drawer, Escape/outside-click handling, and anchor scrolling.
-- [`js/animations.js`](./js/animations.js) — scroll-triggered animations, the homepage headline typing effect, RAG/process highlights, and subtle desktop card tilt.
+- [`js/animations.js`](./js/animations.js) — scroll-triggered animations, the homepage headline typing effect, and RAG/process highlights.
 - [`js/main.js`](./js/main.js) — contact form validation/submission, quote and industry CTA pre-filling, and other homepage interactions.
-- [`js/chatbot.js`](./js/chatbot.js) — inserts and runs the studio information assistant.
+- [`js/demos.js`](./js/demos.js) — demo cards, category filters, and video player, built from `data/demos.js`.
+- [`js/chatbot.js`](./js/chatbot.js) — inserts and runs the AI assistant chat panel.
 
 The homepage is enhanced progressively by these scripts; the content itself is regular HTML. Pricing/industry calls to action scroll to the contact section, and some industry calls to action pre-fill the business type and project description.
 
-### Studio information assistant
+### AI assistant
 
-The assistant in `js/chatbot.js` is a **client-side, rule-based demo**. It compares the visitor's text against keyword/regular-expression rules and displays a matching answer from information stored in the same JavaScript file. It does not call an AI model, server, RAG pipeline, or external chatbot API. The short “typing” delay is simulated in the browser.
+`js/chatbot.js` shows the chat panel and sends the conversation to `/.netlify/functions/chat`. The function (`netlify/functions/chat.mts`) validates the request, limits each IP to 20 requests a minute per running instance, and calls Groq.
 
-To connect a real AI assistant, a backend/API integration, provider credentials, privacy review, and appropriate abuse controls would need to be added. Do not put private API keys in browser JavaScript.
+| Environment variable | Purpose |
+| --- | --- |
+| `GROQ_API_KEY` | Required. Without it the chat still opens and shows WhatsApp and email options. |
+| `GROQ_MODEL` | Optional. Defaults to `openai/gpt-oss-120b`. |
+
+Set them in Netlify > Project configuration > Environment variables, then redeploy. Never put the key in browser code or commit it.
+
+**Prices appear in two places:** `index.html` (service and pricing cards, plus `priceRange` in the JSON-LD block) and the system prompt in `netlify/functions/chat.mts`. Change both together.
 
 ### Demo-page interactions
 
@@ -153,7 +171,7 @@ Using a local server is preferable to opening `index.html` as a `file://` URL, e
 
 ### Static site
 
-Deploy the project root to a static host such as GitHub Pages, Netlify, or Vercel. Keep the existing relative paths (`css/`, `js/`, `templates/`) intact. There is no build command; the files are served as-is.
+Deploy the project root to Netlify. Another static host can serve the pages, but not the AI assistant. Keep the existing relative paths (`css/`, `js/`, `templates/`) intact. There is no build command; the files are served as-is.
 
 ### PHP handler
 
@@ -173,7 +191,10 @@ Static hosting does not execute PHP. `api/contact.php` requires a PHP-capable se
 | Main navigation and mobile drawer | `js/navbar.js` |
 | Scroll animations and typing effect | `js/animations.js` |
 | Main contact behavior and CTA pre-filling | `js/main.js` |
-| Assistant knowledge, matching rules, and widget | `js/chatbot.js` |
+| Demo systems and videos | `data/demos.js`, `demos/` |
+| Assistant knowledge, prices, and rules | `netlify/functions/chat.mts` |
+| Assistant chat panel | `js/chatbot.js`, `css/chatbot.css` |
+| Template preview pictures | `images/templates/` (retake them if a template changes) |
 | Industry demo content and styles | Corresponding file in `templates/` |
 | Privacy and general terms | `privacy.html`, `terms.html` |
 | Crawler/sitemap configuration | `robots.txt`, `sitemap.xml` |
@@ -183,7 +204,7 @@ Static hosting does not execute PHP. `api/contact.php` requires a PHP-capable se
 - The project has no automated test suite or build/type-check command configured.
 - Main contact delivery depends on Formspree; its current UI can report success when delivery failed. Fix and test this before relying on submissions.
 - The PHP and Node handler files are not connected to the form and are not ready to send mail as currently written.
-- The chatbot is a local rule-based assistant, not an online LLM or RAG system.
+- The AI assistant depends on Groq and on a valid `GROQ_API_KEY`. Check [Groq's deprecations page](https://console.groq.com/docs/deprecations) if it stops answering.
 - Industry-demo forms are previews; real booking, reservation, listing search, and secure intake integrations must be supplied separately.
 - Several template images and all Google Fonts are loaded from third-party services. Consider hosting approved assets locally if availability, privacy, or performance requirements call for it.
 - The sitemap currently lists the homepage and its sections, not the separate template or legal pages. Update it if those pages should be discoverable through the sitemap.

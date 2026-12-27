@@ -157,9 +157,34 @@
 }
 
 /* ---- FLOATING CARDS ---- */
-.float-1 { animation: float1 5s ease-in-out infinite; }
-.float-2 { animation: float2 6s ease-in-out infinite 1s; }
-.float-3 { animation: float3 4.5s ease-in-out infinite 0.5s; }
+.float-1 { animation: float1 6s ease-in-out infinite; }
+.float-2 { animation: float2 7s ease-in-out -1.5s infinite; }
+.float-3 { animation: float3 6.5s ease-in-out -3s infinite; }
+.float-4 { animation: float1 7.5s ease-in-out -4s infinite; }
+.float-5 { animation: float3 6.2s ease-in-out -2.2s infinite; }
+.float-6 { animation: float2 8s ease-in-out -5s infinite; }
+
+/* ---- HERO GLOW ---- */
+@keyframes glowDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+  50%       { transform: translate(6%, -5%) scale(1.12); opacity: 1; }
+}
+.hero-section::before { animation: glowDrift 12s ease-in-out infinite; }
+.hero-section::after  { animation: glowDrift 15s ease-in-out -6s infinite; }
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 200, 255, 0.22), rgba(0, 102, 255, 0.12) 45%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: glowDrift 9s ease-in-out infinite;
+}
+
+/* ---- MARQUEE ---- */
+@keyframes marquee {
+  to { transform: translateX(-25%); }
+}
 
 /* ---- TYPING DOTS ---- */
 .typing-dots span {
@@ -247,19 +272,18 @@
   animation: pulseBig 2s ease-out infinite;
 }
 
-/* ---- CARD HOVER MICRO-INTERACTION ---- */
-.service-card,
-.industry-card,
-.pricing-card {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s ease;
-}
+/* ---- CARD HOVER: one treatment for every card ----
+   js/animations.js removes .animate-slide-up once a card has been revealed,
+   so the reveal's stagger delay never slows the hover down. */
 .service-card:hover,
-.industry-card:hover {
-  transform: translateY(-6px);
-}
+.industry-card:hover,
+.why-card:hover,
+.demo-card:hover,
+.project-card:hover,
 .pricing-card:hover {
-  transform: translateY(-4px);
+  border-color: rgba(0, 200, 255, 0.45);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-5px);
 }
 
 /* ---- BUTTON HOVER ---- */
@@ -360,7 +384,12 @@
     transition-duration: 0.001ms !important;
   }
   .animate-fade-in,
-  .animate-fade-in-delay {
+  .animate-fade-in-delay,
+  .animate-slide-up,
+  .animate-slide-left,
+  .animate-slide-right {
     opacity: 1 !important;
+    transform: none !important;
+    transition-delay: 0s !important;
   }
 }

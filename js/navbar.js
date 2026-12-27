@@ -59,8 +59,7 @@
 
   /* ---- Mobile hamburger ---- */
   function openDrawer() {
-    mobileDrawer.style.maxHeight = mobileDrawer.scrollHeight + 'px';
-    mobileDrawer.style.opacity = '1';
+    mobileDrawer.classList.add('open');
     mobileDrawer.setAttribute('aria-hidden', 'false');
     hamburger.classList.add('open');
     hamburger.setAttribute('aria-expanded', 'true');
@@ -68,8 +67,7 @@
   }
 
   function closeDrawer() {
-    mobileDrawer.style.maxHeight = '0';
-    mobileDrawer.style.opacity = '0';
+    mobileDrawer.classList.remove('open');
     mobileDrawer.setAttribute('aria-hidden', 'true');
     hamburger.classList.remove('open');
     hamburger.setAttribute('aria-expanded', 'false');

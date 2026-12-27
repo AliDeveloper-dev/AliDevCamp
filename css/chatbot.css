@@ -1,0 +1,182 @@
+/* =============================================
+   ALIDEVCAMP — CHATBOT.CSS
+   AI Assistant panel. The launcher pill is styled
+   in style.css next to the WhatsApp pill.
+============================================= */
+
+.ali-ai-window {
+  position: fixed;
+  right: 24px;
+  bottom: 92px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: min(620px, calc(100dvh - 116px));
+  overflow: hidden;
+  background: #0a1224;
+  border: 1px solid rgba(0, 200, 255, 0.3);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.97);
+  transform-origin: bottom right;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.3s;
+}
+.ali-ai-window.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.ali-ai-window:focus { outline: none; }
+
+/* ---- Header ---- */
+.ali-ai-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 14px 16px;
+  background: linear-gradient(135deg, #0d1c36, #10264a);
+}
+.ali-ai-heading { flex: 1; margin-left: 4px; }
+.ali-ai-title { color: #fff; font-size: 0.98rem; }
+.ali-ai-sub { color: var(--text-secondary); font-size: 0.76rem; }
+.ali-ai-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #CBD5E1;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.ali-ai-icon-btn:hover { color: #fff; background: rgba(0, 200, 255, 0.18); }
+
+/* ---- Messages ---- */
+.ali-ai-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ali-ai-messages:focus-visible { outline-offset: -3px; }
+.ai-msg { display: flex; max-width: 88%; animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.ai-msg-bot { align-self: flex-start; }
+.ai-msg-user { align-self: flex-end; }
+.ai-bubble {
+  min-width: 0;
+  padding: 11px 15px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  border-radius: 16px;
+}
+.ai-msg-bot .ai-bubble {
+  color: #E8EFF9;
+  background: #14213a;
+  border-bottom-left-radius: 4px;
+}
+.ai-msg-user .ai-bubble {
+  color: #fff;
+  background: #0a63d8;
+  border-bottom-right-radius: 4px;
+}
+.ai-bubble p { color: inherit; }
+.ai-bubble > * + * { margin-top: 8px; }
+.ai-bubble ul,
+.ai-bubble ol { padding-inline-start: 20px; }
+.ai-bubble ul { list-style: disc; }
+.ai-bubble li + li { margin-top: 4px; }
+.ai-bubble li::marker { color: var(--cyan); }
+.ai-bubble [hidden] { display: none; }
+.ai-link { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+.ai-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-action,
+.ai-chip {
+  padding: 10px 14px;
+  color: var(--cyan);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.1;
+  background: rgba(0, 200, 255, 0.07);
+  border: 1px solid rgba(0, 200, 255, 0.35);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.ai-action:hover,
+.ai-chip:hover { color: #fff; background: rgba(0, 200, 255, 0.2); }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.ai-typing {
+  display: flex;
+  align-self: flex-start;
+  gap: 5px;
+  padding: 15px 16px;
+  background: #14213a;
+  border-radius: 16px 16px 16px 4px;
+}
+.ai-typing span {
+  width: 7px;
+  height: 7px;
+  background: var(--cyan);
+  border-radius: 50%;
+  animation: typingDot 1.2s ease-in-out infinite;
+}
+.ai-typing span:nth-child(2) { animation-delay: 0.2s; }
+.ai-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ---- Input ---- */
+.ali-ai-footer { display: flex; gap: 8px; padding: 12px 14px 6px; }
+.ali-ai-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 16px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: #14213a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 100px;
+}
+.ali-ai-input::placeholder { color: var(--text-secondary); }
+.ali-ai-input:focus { border-color: var(--cyan); outline: 1px solid var(--cyan); outline-offset: 0; }
+.ali-ai-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: #fff;
+  background: var(--gradient-cyan-blue);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.ali-ai-send:disabled { opacity: 0.45; cursor: default; }
+.ali-ai-note { padding: 0 16px 12px; color: var(--text-muted); font-size: 0.72rem; text-align: center; }
+
+/* ---- Phones: full screen ---- */
+@media (max-width: 600px) {
+  .ali-ai-window {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .ali-ai-input { font-size: 16px; } /* smaller text makes iOS zoom in */
+  .ali-ai-open { overflow: hidden; }
+}
