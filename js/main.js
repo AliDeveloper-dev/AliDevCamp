@@ -94,7 +94,7 @@
         contactForm.reset();
       }
 
-      // 1. Send to Formspree free endpoint (delivered directly to alihusnin498@gmail.com)
+      // 1. Send to Formspree free endpoint (delivered to the inbox set in the Formspree dashboard)
       fetch('https://formspree.io/f/xoevgqlr', {
         method: 'POST',
         headers: {

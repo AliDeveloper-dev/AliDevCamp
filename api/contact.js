@@ -1,7 +1,7 @@
 /**
  * AliDevCamp — Serverless Node.js Contact Form Handler
  * Deployable on Vercel, Netlify, or Express.js server
- * Sends project quotes directly to alihusnin498@gmail.com
+ * Sends project quotes directly to hello@alidevcamp.tech
  */
 
 export default async function handler(req, res) {
@@ -49,7 +49,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         from: 'AliDevCamp Website <onboarding@resend.dev>',
-        to: 'alihusnin498@gmail.com',
+        to: 'hello@alidevcamp.tech',
         subject: `🚀 New Project Quote Request: ${service} from ${fullName}`,
         html: `
           <h2>New Project Request for AliDevCamp</h2>

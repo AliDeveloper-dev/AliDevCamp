@@ -13,6 +13,14 @@
     '.animate-slide-up, .animate-slide-left, .animate-slide-right'
   );
 
+  // Once an element is revealed, drop the reveal class so its transition and
+  // stagger delay no longer affect hover effects.
+  function clearRevealClass(el) {
+    setTimeout(function () {
+      el.classList.remove('animate-slide-up', 'animate-slide-left', 'animate-slide-right');
+    }, 1400);
+  }
+
   if ('IntersectionObserver' in window) {
     const scrollObserver = new IntersectionObserver(
       function (entries) {
@@ -20,6 +28,7 @@
           if (entry.isIntersecting) {
             entry.target.classList.add('in-view');
             scrollObserver.unobserve(entry.target);
+            clearRevealClass(entry.target);
           }
         });
       },
@@ -42,7 +51,8 @@
   /* ---- 2. TYPING EFFECT for hero headline ---- */
 
   var typingTarget = document.getElementById('typingTarget');
-  if (typingTarget) {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typingTarget && !reduceMotion) {
     var phrases = [
       'Build. Automate. Grow.',
       'Websites That Work.',
@@ -131,32 +141,7 @@
     });
   }
 
-  /* ---- 5. CARD TILT (subtle, desktop only) ---- */
-
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var tiltCards = document.querySelectorAll('.service-card, .project-card');
-
-    tiltCards.forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var rect   = card.getBoundingClientRect();
-        var x      = e.clientX - rect.left;
-        var y      = e.clientY - rect.top;
-        var cx     = rect.width / 2;
-        var cy     = rect.height / 2;
-        var rotateY = ((x - cx) / cx) * 4;   // max 4deg
-        var rotateX = -((y - cy) / cy) * 3;  // max 3deg
-
-        card.style.transform =
-          'translateY(-6px) perspective(800px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
-      });
-
-      card.addEventListener('mouseleave', function () {
-        card.style.transform = '';
-      });
-    });
-  }
-
-  /* ---- 6. LAZY LOAD images (if any added later) ---- */
+  /* ---- 5. LAZY LOAD images (if any added later) ---- */
 
   if ('loading' in HTMLImageElement.prototype) {
     // Native lazy loading supported — nothing extra needed

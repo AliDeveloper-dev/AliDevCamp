@@ -1,7 +1,7 @@
 <?php
 /**
  * AliDevCamp — Contact Form Backend Handler
- * Handles contact & quote submissions, sends formatted email to alihusnin498@gmail.com
+ * Handles contact & quote submissions, sends formatted email to hello@alidevcamp.tech
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -47,7 +47,7 @@ if (empty($fullName) || empty($email) || !filter_var($email, FILTER_VALIDATE_EMA
 }
 
 // Recipient email
-$to = 'alihusnin498@gmail.com';
+$to = 'hello@alidevcamp.tech';
 $subject = "🚀 New Project Quote Request: {$service} from {$fullName}";
 
 // Build HTML email body
@@ -113,7 +113,7 @@ $messageBody = "
 $headers = [
     'MIME-Version: 1.0',
     'Content-Type: text/html; charset=UTF-8',
-    'From: AliDevCamp Website <noreply@' . ($_SERVER['SERVER_NAME'] ?? 'alidevcamp.com') . '>',
+    'From: AliDevCamp Website <noreply@' . ($_SERVER['SERVER_NAME'] ?? 'alidevcamp.tech') . '>',
     'Reply-To: ' . $fullName . ' <' . $email . '>',
     'X-Mailer: PHP/' . phpversion()
 ];
